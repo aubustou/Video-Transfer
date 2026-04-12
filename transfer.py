@@ -238,7 +238,10 @@ def main():
                     continue
                 shutil.move(output_path, create_output_folder(output_folder))
 
-        shutil.move(path, backup_folder)
+        try:
+            shutil.move(path, backup_folder)
+        except shutil.Error:
+            logging.error("Failed to move %s to %s", path, backup_folder)
 
 
 if __name__ == "__main__":
